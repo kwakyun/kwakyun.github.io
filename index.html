@@ -3,335 +3,387 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>디브리 · Portfolio</title>
-<meta name="description" content="디브리(곽윤직) — 백엔드에서 블록체인 컨트랙트 개발로 향하는 부산대학교 컴퓨터공학 전공생의 포트폴리오" />
-<link rel="preconnect" href="https://cdn.jsdelivr.net" />
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.20/index.min.css" />
+<title>debri — From backend to onchain.</title>
+<meta name="description" content="디브리(곽윤직) — 백엔드에서 블록체인 스마트 컨트랙트 개발로 향하는 부산대학교 컴퓨터공학 전공생의 포트폴리오" />
+<meta property="og:title" content="debri — From backend to onchain." />
+<meta property="og:description" content="백엔드에서 블록체인 스마트 컨트랙트 개발로 향하는 디브리(곽윤직)의 포트폴리오" />
+<meta property="og:image" content="https://kwakyun.github.io/images/hero_chain.png" />
+<link rel="icon" type="image/svg+xml" href="images/logo.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" />
 <style>
+  /* Design system: Onchain Ledger Light (design/stitch/DESIGN.md) */
   :root {
-    --paper: #f4f1ea;
-    --paper-2: #ebe6db;
-    --ink: #17181a;
-    --ink-2: #4a4c50;
-    --ink-3: #85878b;
-    --line: #d6d0c3;
-    --accent: #0f766e;
-    --accent-soft: #d5ebe7;
-    --rec: #d23c2a;
+    --primary: #5B3FE6; --primary-container: #ECE8FF;
+    --secondary: #2F7A0A; --secondary-container: #EEF7E6;
+    --tertiary: #0B7894;
+    --warning: #9A5C00; --warning-container: #FFF6E6;
+    --paper: #FFFFFF; --surface: #F6F7F9; --surface-high: #EEF0F4; --outline: #DDE1E8;
+    --ink: #111318; --ink-2: #5B6070; --ink-3: #676C7C;
+    --display: "Space Grotesk", "IBM Plex Sans KR", sans-serif;
+    --sans: "IBM Plex Sans KR", -apple-system, "Apple SD Gothic Neo", sans-serif;
     --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-    --sans: "Pretendard", -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
-    --max: 1080px;
+    --max: 1200px; --r-sm: 6px; --r-md: 8px; --r-lg: 16px; --r-xl: 20px;
+    --ease: cubic-bezier(0.2, 0, 0, 1);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
   body {
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--sans);
-    font-size: 16px;
-    line-height: 1.7;
-    -webkit-font-smoothing: antialiased;
-    word-break: keep-all;
+    background-color: var(--paper);
+    background-image: linear-gradient(to right, rgba(221,225,232,.35) 1px, transparent 1px),
+                      linear-gradient(to bottom, rgba(221,225,232,.35) 1px, transparent 1px);
+    background-size: 48px 48px;
+    color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased; word-break: keep-all;
   }
-  a { color: inherit; }
-  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 28px; }
-  .mono { font-family: var(--mono); }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; height: auto; }
+  b, strong { font-weight: 700; color: var(--ink); }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 40px; }
+  .label { font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; line-height: 1.4; color: var(--ink-2); }
+  .hash { font-family: var(--mono); font-size: 13px; color: var(--ink-3); }
+  :focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; border-radius: 4px; }
 
   /* ---------- nav ---------- */
-  nav {
-    position: sticky; top: 0; z-index: 10;
-    background: color-mix(in srgb, var(--paper) 88%, transparent);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--line);
-  }
-  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; }
-  nav .brand { font-family: var(--mono); font-weight: 700; font-size: 14px; text-decoration: none; letter-spacing: .02em; }
-  nav .brand span { color: var(--accent); }
-  nav ul { list-style: none; display: flex; gap: 22px; }
-  nav ul a { text-decoration: none; font-size: 14px; color: var(--ink-2); }
-  nav ul a:hover { color: var(--ink); }
-  @media (max-width: 640px) { nav ul { gap: 14px; } nav ul li.hide-sm { display: none; } }
+  .nav { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,.92); backdrop-filter: blur(6px); border-bottom: 1px solid var(--outline); }
+  .nav .wrap { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 700; font-size: 22px; letter-spacing: -.02em; }
+  .brand i { font-style: normal; color: var(--secondary); }
+  .nav ul { list-style: none; display: flex; gap: 32px; }
+  .nav ul a { font-family: var(--mono); font-size: 13px; color: var(--ink-2); transition: color .12s ease-out; }
+  .nav ul a:hover { color: var(--primary); }
 
-  /* ---------- hero ---------- */
-  .hero { padding: 96px 0 72px; border-bottom: 1px solid var(--line); }
-  .hero .tag {
-    font-family: var(--mono); font-size: 13px; color: var(--ink-3);
-    display: flex; align-items: center; gap: 10px; margin-bottom: 28px;
-  }
-  .hero .tag::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--rec); box-shadow: 0 0 0 4px #d23c2a22; }
-  .hero h1 { font-size: clamp(40px, 7vw, 76px); line-height: 1.08; font-weight: 800; letter-spacing: -0.035em; }
-  .hero h1 em { font-style: normal; color: var(--accent); }
-  .hero p.lede { margin-top: 26px; max-width: 640px; font-size: 18px; color: var(--ink-2); }
-  .hero .meta { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 12px; }
-  .btn {
-    display: inline-flex; align-items: center; gap: 8px;
-    font-family: var(--mono); font-size: 13px; font-weight: 500;
-    padding: 11px 18px; border: 1.5px solid var(--ink); border-radius: 999px;
-    text-decoration: none; transition: background .15s, color .15s;
-  }
-  .btn:hover { background: var(--ink); color: var(--paper); }
-  .btn.solid { background: var(--ink); color: var(--paper); }
-  .btn.solid:hover { background: var(--accent); border-color: var(--accent); }
+  /* ---------- buttons / chips / status ---------- */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap;
+    font-family: var(--mono); font-size: 14px; font-weight: 500; line-height: 1;
+    padding: 14px 22px; border-radius: var(--r-md); border: 1px solid var(--outline); background: var(--paper); color: var(--ink);
+    transition: border-color .12s ease-out, color .12s ease-out, background .12s ease-out; }
+  .btn:hover { border-color: var(--primary); color: var(--primary); }
+  .btn.sm { padding: 10px 16px; font-size: 13px; }
+  .btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .btn.primary:hover { background: #4A2FD4; color: #fff; }
+  .btn.accent { background: var(--secondary); border-color: var(--secondary); color: #fff; }
+  .btn.accent:hover { background: #256507; color: #fff; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { font-family: var(--mono); font-size: 13px; line-height: 1.5; padding: 4px 12px; border-radius: var(--r-sm); background: var(--surface-high); border: 1px solid var(--outline); }
+  .chip.plan { background: var(--paper); border-style: dashed; color: var(--ink-2); }
+  .status { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: .08em;
+    padding: 4px 12px; border-radius: 999px; }
+  .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  .status.ok { color: var(--secondary); background: var(--secondary-container); border: 1px solid rgba(47,122,10,.3); }
+  .status.pending { color: var(--warning); background: var(--warning-container); border: 1px dashed rgba(154,92,0,.5); }
+  .js .status.ok.seen::before { animation: confirm .6s var(--ease) 1; }
+  @keyframes confirm { 0% { box-shadow: 0 0 0 0 rgba(47,122,10,.5); } 100% { box-shadow: 0 0 0 8px rgba(47,122,10,0); } }
 
   /* ---------- sections ---------- */
-  section { padding: 88px 0; border-bottom: 1px solid var(--line); }
-  .sec-head { display: grid; grid-template-columns: 180px 1fr; gap: 24px; margin-bottom: 48px; align-items: baseline; }
-  .sec-head .num { font-family: var(--mono); font-size: 13px; color: var(--accent); }
-  .sec-head h2 { font-size: clamp(28px, 4vw, 40px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; }
-  .sec-head p { grid-column: 2; color: var(--ink-2); margin-top: 8px; }
-  @media (max-width: 760px) { .sec-head { grid-template-columns: 1fr; gap: 6px; } .sec-head p { grid-column: 1; } }
+  main { padding: 40px 0 96px; display: flex; flex-direction: column; gap: 96px; }
+  .block-head { display: flex; flex-direction: column; gap: 16px; margin-bottom: 24px; }
+  .block-head .row { display: flex; align-items: center; gap: 16px; }
+  .block-head .row .label { color: var(--primary); white-space: nowrap; }
+  .block-head .row.pending .label { color: var(--warning); }
+  .block-head .row hr { flex: 1; border: 0; height: 1px; background: var(--outline); }
+  .block-head h2 { font-family: var(--display); font-size: 44px; font-weight: 700; line-height: 1.15; letter-spacing: -.02em; }
 
-  /* ---------- interests ---------- */
-  .track { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1.5px solid var(--ink); border-radius: 18px; overflow: hidden; }
-  .track > div { padding: 28px 26px; border-right: 1px solid var(--line); background: #fbfaf6; }
-  .track > div:last-child { border-right: 0; background: var(--ink); color: var(--paper); }
-  .track .when { font-family: var(--mono); font-size: 12px; color: var(--ink-3); letter-spacing: .06em; text-transform: uppercase; }
-  .track > div:last-child .when { color: #8fd3c9; }
-  .track h3 { font-size: 20px; margin: 10px 0 14px; letter-spacing: -0.02em; }
-  .track ul { list-style: none; display: grid; gap: 8px; font-size: 15px; }
-  .track li { display: flex; gap: 8px; }
-  .track li::before { content: "→"; font-family: var(--mono); color: var(--accent); }
-  .track > div:last-child li::before { color: #8fd3c9; }
-  @media (max-width: 860px) { .track { grid-template-columns: 1fr; } .track > div { border-right: 0; border-bottom: 1px solid var(--line); } }
+  /* hero */
+  .hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px; align-items: center; padding-top: 16px; }
+  .hero .eyebrow { display: inline-flex; align-items: center; gap: 10px; }
+  .hero .eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--secondary); }
+  .hero h1 { font-family: var(--display); font-size: 88px; font-weight: 700; line-height: 1.02; letter-spacing: -.04em; margin: 24px 0; }
+  .hero h1 em { font-style: normal; color: var(--primary); }
+  .hero p { font-size: 18px; color: var(--ink-2); max-width: 560px; }
+  .hero .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .hero .art { border: 1px solid var(--outline); border-radius: var(--r-xl); overflow: hidden; background: var(--surface); }
 
-  /* ---------- featured project ---------- */
-  .feature { border: 1.5px solid var(--ink); border-radius: 22px; overflow: hidden; background: #fbfaf6; }
-  .feature .top { display: grid; grid-template-columns: 1.05fr 1fr; }
-  .feature .intro { padding: 40px 38px; display: flex; flex-direction: column; }
-  .feature .intro .kicker { font-family: var(--mono); font-size: 12px; color: var(--accent); letter-spacing: .06em; }
-  .feature h3 { font-size: clamp(30px, 4vw, 42px); font-weight: 800; letter-spacing: -0.03em; margin: 8px 0 14px; line-height: 1.15; }
-  .feature .intro p { color: var(--ink-2); }
-  .feature .intro .links { margin-top: auto; padding-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; }
-  .feature .media { background: var(--ink); display: flex; align-items: center; justify-content: center; position: relative; min-height: 320px; }
-  .feature .media img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .feature .media .cap { position: absolute; left: 14px; bottom: 12px; font-family: var(--mono); font-size: 11px; color: #fff; background: #0009; padding: 4px 9px; border-radius: 6px; }
-  @media (max-width: 860px) { .feature .top { grid-template-columns: 1fr; } .feature .media { min-height: 220px; } }
+  /* cards */
+  .card { background: var(--surface); border: 1px solid var(--outline); border-radius: var(--r-xl); overflow: hidden; display: flex; flex-direction: column; }
+  .card.featured { border-color: var(--primary); }
+  .card.pending { border: 1.5px dashed rgba(154,92,0,.55); }
+  .card-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 24px; background: var(--paper); border-bottom: 1px solid var(--outline); }
+  .card.featured .card-bar .label { color: var(--primary); }
+  .cover { aspect-ratio: 16 / 10; background: var(--paper); border-bottom: 1px solid var(--outline); overflow: hidden; }
+  .cover img { width: 100%; height: 100%; object-fit: cover; }
+  .card-body { padding: 24px; display: flex; flex-direction: column; gap: 16px; flex: 1; }
+  .card-body h3 { font-family: var(--display); font-size: 30px; font-weight: 700; line-height: 1.2; letter-spacing: -.02em; }
+  .card-body p { color: var(--ink-2); }
+  .card-foot { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--outline); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag { font-family: var(--mono); font-size: 12px; letter-spacing: .04em; color: var(--primary); background: var(--primary-container); border-radius: var(--r-sm); padding: 4px 8px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 16px 0; border-top: 1px solid var(--outline); border-bottom: 1px solid var(--outline); }
+  .stat b { display: block; font-family: var(--display); font-size: 30px; line-height: 1.2; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .stat b.green { color: var(--secondary); }
 
-  .facts { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1.5px solid var(--ink); }
-  .fact { padding: 30px 38px; border-bottom: 1px solid var(--line); }
-  .fact:nth-child(odd) { border-right: 1px solid var(--line); }
-  .fact h4 { font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 10px; }
-  .fact p, .fact li { font-size: 15.5px; color: var(--ink); }
-  .fact ul { list-style: none; display: grid; gap: 10px; }
-  .fact li { padding-left: 16px; position: relative; }
-  .fact li::before { content: ""; position: absolute; left: 0; top: .72em; width: 6px; height: 6px; background: var(--accent); border-radius: 1px; }
-  .fact.wide { grid-column: 1 / -1; border-right: 0; }
-  @media (max-width: 760px) { .facts { grid-template-columns: 1fr; } .fact { padding: 26px 24px; border-right: 0 !important; } .feature .intro { padding: 30px 24px; } }
+  .interests { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .interest { padding: 24px; }
+  .interest h3 { font-family: var(--display); font-size: 24px; font-weight: 700; line-height: 1.35; margin: 6px 0 10px; }
+  .interest p { color: var(--ink-2); }
+  .interest.goal { border-color: rgba(91,63,230,.45); }
+  .interest.goal .label { color: var(--primary); }
 
-  .role-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-  .role { border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; background: var(--paper); }
-  .role .lbl { font-family: var(--mono); font-size: 11.5px; color: var(--accent); background: var(--accent-soft); padding: 2px 8px; border-radius: 5px; display: inline-block; margin-bottom: 8px; }
-  .role p { font-size: 14.5px; color: var(--ink-2); line-height: 1.65; }
-  .role b { color: var(--ink); font-weight: 600; }
-  @media (max-width: 760px) { .role-grid { grid-template-columns: 1fr; } }
+  .projects { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; align-items: stretch; }
 
-  table.stack { width: 100%; border-collapse: collapse; font-size: 14.5px; }
-  table.stack th, table.stack td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  table.stack th { font-family: var(--mono); font-weight: 500; font-size: 12px; color: var(--ink-3); width: 130px; letter-spacing: .04em; }
-  table.stack td.t { font-weight: 600; width: 34%; }
-  table.stack td.r { color: var(--ink-2); }
-  @media (max-width: 760px) { table.stack th { width: 90px; } table.stack td.r { display: none; } }
+  /* detail panels */
+  .detail { margin-top: 24px; background: var(--paper); border: 1px solid var(--outline); border-radius: var(--r-xl); }
+  .detail > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 24px; }
+  .detail > summary::-webkit-details-marker { display: none; }
+  .detail > summary .t { font-weight: 700; }
+  .detail > summary .t span { font-family: var(--mono); font-weight: 500; font-size: 12px; letter-spacing: .08em; color: var(--primary); margin-right: 12px; }
+  .detail > summary .plus { font-family: var(--mono); color: var(--ink-2); transition: transform .32s var(--ease); }
+  .detail[open] > summary { border-bottom: 1px solid var(--outline); }
+  .detail[open] > summary .plus { transform: rotate(45deg); }
+  .detail-body { padding: 28px 24px; display: flex; flex-direction: column; gap: 32px; }
+  .detail h4 { font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 12px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .two p { color: var(--ink-2); }
+  .demo { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; align-items: center; }
+  .demo img { border: 1px solid var(--outline); border-radius: var(--r-lg); background: var(--surface); }
+  .roles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .role { background: var(--surface); border: 1px solid var(--outline); border-radius: var(--r-lg); padding: 18px 20px; }
+  .role .label { color: var(--primary); display: block; margin-bottom: 8px; }
+  .role p { font-size: 15px; color: var(--ink-2); line-height: 1.65; }
+  .stack { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .stack th, .stack td { text-align: left; vertical-align: top; padding: 12px 12px 12px 0; border-top: 1px solid var(--outline); }
+  .stack th { font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: .06em; color: var(--ink-2); width: 120px; padding-top: 14px; }
+  .stack td.t { font-weight: 500; width: 46%; }
+  .stack td.r { color: var(--ink-2); }
+  .outcome { display: flex; flex-direction: column; gap: 10px; }
+  .outcome div { display: grid; grid-template-columns: 140px 1fr; gap: 16px; padding: 14px 18px; border-radius: var(--r-md); background: var(--surface); border-left: 3px solid; color: var(--ink-2); font-size: 15px; }
+  .outcome b { font-family: var(--mono); font-size: 13px; font-weight: 500; }
+  .outcome .ok { border-color: var(--secondary); } .outcome .ok b { color: var(--secondary); }
+  .outcome .issue { border-color: var(--warning); border-left-style: dashed; } .outcome .issue b { color: var(--warning); }
+  .outcome .next { border-color: var(--primary); } .outcome .next b { color: var(--primary); }
+  .goals { list-style: none; counter-reset: g; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 32px; }
+  .goals li { counter-increment: g; display: grid; grid-template-columns: 32px 1fr; font-size: 15px; color: var(--ink-2); }
+  .goals li::before { content: counter(g, decimal-leading-zero); font-family: var(--mono); font-size: 12px; color: var(--primary); padding-top: 3px; }
 
-  .result-box { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .result-box > div { border-radius: 14px; padding: 18px 20px; font-size: 14.5px; }
-  .result-box .ok { background: var(--accent-soft); }
-  .result-box .issue { background: #f6dfd8; }
-  .result-box .next { background: var(--paper-2); grid-column: 1 / -1; }
-  .result-box b { display: block; font-family: var(--mono); font-size: 12px; font-weight: 500; margin-bottom: 6px; letter-spacing: .04em; }
-  @media (max-width: 760px) { .result-box { grid-template-columns: 1fr; } }
+  /* pending */
+  .card.wide { flex-direction: row; }
+  .card.wide .cover { flex: 0 0 52%; aspect-ratio: auto; border-bottom: 0; border-right: 1px solid var(--outline); }
+  .card.wide .cover img { opacity: .9; }
+  .card.pending .label.todo { color: var(--warning); }
+  .card.wide h3 { font-family: var(--sans); font-size: 24px; line-height: 1.4; letter-spacing: 0; }
 
-  /* ---------- secondary project ---------- */
-  .second { margin-top: 36px; border: 1.5px solid var(--ink); border-radius: 22px; padding: 38px; background: #fbfaf6; display: grid; grid-template-columns: 1fr 1.25fr; gap: 40px; }
-  .second h3 { font-size: 30px; font-weight: 800; letter-spacing: -0.03em; margin: 8px 0 12px; }
-  .second .kicker { font-family: var(--mono); font-size: 12px; color: var(--accent); }
-  .second .badge { display: inline-block; font-size: 12.5px; padding: 3px 10px; border: 1px solid var(--ink); border-radius: 999px; margin-bottom: 14px; }
-  .second p { color: var(--ink-2); font-size: 15.5px; }
-  .second .links { margin-top: 24px; display: flex; gap: 10px; flex-wrap: wrap; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 22px; }
-  .chip { font-family: var(--mono); font-size: 12px; padding: 5px 10px; border-radius: 7px; background: var(--paper-2); border: 1px solid var(--line); }
-  .ideas { list-style: none; display: grid; gap: 12px; counter-reset: idea; }
-  .ideas li { counter-increment: idea; display: grid; grid-template-columns: 34px 1fr; gap: 6px; font-size: 15px; }
-  .ideas li::before { content: counter(idea, decimal-leading-zero); font-family: var(--mono); font-size: 12px; color: var(--accent); padding-top: 3px; }
-  .ideas li b { font-weight: 600; }
-  .ideas li span { color: var(--ink-2); }
-  @media (max-width: 860px) { .second { grid-template-columns: 1fr; padding: 28px 24px; gap: 24px; } }
+  /* resume band */
+  .resume { background: var(--surface); border: 1px solid var(--outline); border-left: 3px solid var(--primary); border-radius: var(--r-xl); padding: 40px; display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+  .resume .label { color: var(--primary); }
+  .resume h2 { font-family: var(--sans); font-size: 30px; font-weight: 700; line-height: 1.3; margin: 8px 0; }
+  .resume p { color: var(--ink-2); }
 
-  /* ---------- next ---------- */
-  .next-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-  .card { border: 1.5px solid var(--ink); border-radius: 18px; padding: 30px 28px; background: #fbfaf6; display: flex; flex-direction: column; }
-  .card .kicker { font-family: var(--mono); font-size: 12px; color: var(--ink-3); }
-  .card h3 { font-size: 21px; margin: 8px 0 12px; letter-spacing: -0.02em; line-height: 1.35; }
-  .card p { color: var(--ink-2); font-size: 15px; }
-  .card .links { margin-top: auto; padding-top: 22px; }
-  .card.dash { border-style: dashed; }
-  @media (max-width: 760px) { .next-grid { grid-template-columns: 1fr; } }
+  footer { border-top: 1px solid var(--outline); background: var(--paper); }
+  footer .wrap { padding-top: 24px; padding-bottom: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-family: var(--mono); font-size: 12px; color: var(--ink-3); }
 
-  /* ---------- resume ---------- */
-  .resume { display: flex; justify-content: space-between; align-items: center; gap: 28px; flex-wrap: wrap; background: var(--ink); color: var(--paper); border-radius: 22px; padding: 44px 42px; }
-  .resume h2 { font-size: clamp(26px, 3.6vw, 36px); letter-spacing: -0.03em; }
-  .resume p { color: #b9bbbf; margin-top: 6px; }
-  .resume .btn { border-color: var(--paper); color: var(--paper); }
-  .resume .btn.solid { background: var(--paper); color: var(--ink); }
-  .resume .btn.solid:hover { background: #8fd3c9; border-color: #8fd3c9; }
-  .resume .btn:hover { background: var(--paper); color: var(--ink); }
+  /* reveal motion (only when JS runs; disabled for reduced motion) */
+  .js .reveal { opacity: 0; transform: translateY(12px); transition: opacity .32s var(--ease), transform .32s var(--ease); }
+  .js .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js .reveal { opacity: 1; transform: none; transition: none; }
+    .js .status.ok.seen::before { animation: none; }
+  }
 
-  footer { padding: 40px 0 56px; font-family: var(--mono); font-size: 12.5px; color: var(--ink-3); }
-  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+  /* ---------- responsive ---------- */
+  @media (max-width: 1000px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 72px; }
+    .projects, .two, .demo { grid-template-columns: 1fr; }
+    .roles { grid-template-columns: 1fr 1fr; }
+    .card.wide { flex-direction: column; }
+    .card.wide .cover { flex: none; aspect-ratio: 16 / 10; border-right: 0; border-bottom: 1px solid var(--outline); }
+  }
+  @media (max-width: 720px) {
+    .wrap { padding: 0 20px; }
+    .nav ul { display: none; }
+    main { gap: 72px; }
+    .hero h1 { font-size: 48px; letter-spacing: -.03em; }
+    .block-head h2 { font-size: 32px; }
+    .interests, .roles, .goals { grid-template-columns: 1fr; }
+    .card-bar { flex-wrap: wrap; }
+    .card-body h3 { font-size: 26px; }
+    .stack th { width: 92px; }
+    .stack td.r { display: none; }
+    .outcome div { grid-template-columns: 1fr; gap: 4px; }
+    .resume { flex-direction: column; align-items: flex-start; padding: 28px 24px; }
+  }
+
+  /* ---------- print (A4) ---------- */
+  @page { size: A4; margin: 14mm 12mm; }
+  @media print {
+    html { font-size: 12px; }
+    body { background: #fff; font-size: 10.5pt; line-height: 1.6; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .nav, .no-print, .detail > summary .plus { display: none !important; }
+    .wrap { max-width: none; padding: 0; }
+    main { padding: 0; gap: 28px; }
+    .js .reveal { opacity: 1; transform: none; }
+    .hero { grid-template-columns: 1.2fr 1fr; gap: 20px; padding: 0; }
+    .hero h1 { font-size: 44pt; margin: 12px 0; }
+    .hero p { font-size: 11pt; }
+    .print-contact { display: block !important; margin-top: 14px; font-family: var(--mono); font-size: 9pt; color: var(--ink-2); }
+    .block-head { margin-bottom: 12px; gap: 8px; }
+    .block-head h2 { font-size: 22pt; }
+    .card, .role, .resume, .interest, .detail, .outcome div, tr { break-inside: avoid; }
+    .projects { grid-template-columns: 1fr 1fr; gap: 14px; }
+    .interests { gap: 14px; }
+    .card-body { padding: 16px; gap: 10px; }
+    .card-body h3 { font-size: 18pt; }
+    .stat b { font-size: 18pt; }
+    .detail { margin-top: 14px; }
+    #opictutor-detail { break-before: page; }
+    #block-02 { break-before: page; }
+    .block-head, .detail h4, .detail > summary { break-after: avoid; }
+    .detail-body { padding: 16px; gap: 18px; }
+    .roles { grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+    .card.wide { flex-direction: row; }
+    .card.wide .cover { flex: 0 0 45%; }
+    .resume { padding: 20px; }
+    .btn { padding: 6px 10px; font-size: 8.5pt; }
+    a.btn[href^="http"]::after { content: " " attr(data-url); font-size: 7.5pt; color: var(--ink-3); margin-left: 4px; }
+  }
+  .print-contact { display: none; }
 </style>
 </head>
 <body>
-
-<nav>
+<header class="nav">
   <div class="wrap">
-    <a class="brand" href="#top">debri<span>.</span>dev</a>
-    <ul>
-      <li class="hide-sm"><a href="#interests">관심 분야</a></li>
-      <li><a href="#projects">프로젝트</a></li>
-      <li class="hide-sm"><a href="#next">다음 계획</a></li>
-      <li><a href="#resume">이력서</a></li>
-    </ul>
-  </div>
-</nav>
-
-<header class="hero" id="top">
-  <div class="wrap">
-    <div class="tag">곽윤직 · 부산대학교 컴퓨터공학전공 3학년</div>
-    <h1>안녕하세요,<br/><em>디브리</em>입니다.</h1>
-    <p class="lede">
-      말하기 시험처럼 기준이 흐릿한 문제를 데이터와 AI로 또렷하게 만드는 일을 좋아합니다.
-      지금은 <b>백엔드 엔지니어링</b>을 다지고 있고, 그 위에서 <b>블록체인 스마트 컨트랙트 개발자</b>로 나아가려 합니다.
-    </p>
-    <div class="meta">
-      <a class="btn solid" href="https://github.com/kwakyun" target="_blank" rel="noopener">GitHub · kwakyun ↗</a>
-      <a class="btn" href="#projects">대표 프로젝트 보기</a>
-      <a class="btn" href="resume.pdf" download>이력서 PDF ↓</a>
-    </div>
+    <a class="brand" href="#top" aria-label="debri 홈">
+      <svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><rect x="6" y="24" width="30" height="30" rx="7" fill="none" stroke="#5B3FE6" stroke-width="6"/><rect x="42" y="6" width="12" height="48" rx="4" fill="#5B3FE6"/><rect x="34" y="35" width="10" height="8" rx="2" fill="#5B3FE6"/><circle cx="21" cy="39" r="4.5" fill="#2F7A0A"/></svg>
+      <span>debri<i>.</i></span>
+    </a>
+    <nav aria-label="섹션 바로가기">
+      <ul>
+        <li><a href="#block-01">#01 interests</a></li>
+        <li><a href="#block-02">#02 projects</a></li>
+        <li><a href="#block-03">#03 pending</a></li>
+        <li><a href="#block-04">#04 resume</a></li>
+      </ul>
+    </nav>
+    <a class="btn primary sm" href="resume.pdf" download>resume.pdf ↓</a>
   </div>
 </header>
 
-<!-- ============ INTERESTS ============ -->
-<section id="interests">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="num">01 / 관심 분야</div>
-      <div>
-        <h2>백엔드에서 출발해 온체인으로</h2>
-        <p>단기 목표로 서버 기반을 단단히 하고, 각 언어 생태계를 블록체인과 연결해 장기 목표로 이어갑니다.</p>
+<main class="wrap" id="top">
+
+  <!-- BLOCK #00 · GENESIS -->
+  <section class="hero" id="block-00">
+    <div>
+      <div class="eyebrow label">Block #00 · Genesis · 곽윤직 · 부산대 컴퓨터공학 3학년</div>
+      <h1>From backend to <em>onchain</em>.</h1>
+      <p>안녕하세요, <b>디브리</b>입니다. 말하기 시험처럼 기준이 흐릿한 문제를 데이터와 AI로 또렷하게 만드는 일을 좋아합니다. 지금은 <b>백엔드 엔지니어링</b>을 다지고, 그 위에서 <b>블록체인 스마트 컨트랙트 개발자</b>로 나아갑니다.</p>
+      <div class="ctas no-print">
+        <a class="btn primary" href="https://github.com/kwakyun" target="_blank" rel="noopener">GitHub · kwakyun ↗</a>
+        <a class="btn" href="#block-02">대표 프로젝트 보기</a>
+        <a class="btn" href="resume.pdf" download>이력서 PDF ↓</a>
       </div>
+      <div class="print-contact">GitHub github.com/kwakyun · Portfolio kwakyun.github.io</div>
     </div>
-    <div class="track">
-      <div>
-        <div class="when">Short-term · Backend</div>
+    <div class="art">
+      <img src="images/hero_chain.png" width="1280" height="720" alt="연결된 블록 #0–#3과 점선으로 표시된 대기 중 블록 #4를 그린 체인 일러스트" />
+    </div>
+  </section>
+
+  <!-- BLOCK #01 · INTERESTS -->
+  <section id="block-01">
+    <div class="block-head">
+      <div class="row"><span class="label">Block #01</span><hr /><span class="status ok">confirmed</span></div>
+      <h2>백엔드에서 출발해 온체인으로</h2>
+    </div>
+    <div class="interests">
+      <article class="card interest reveal">
+        <span class="label">Short-term · Backend</span>
         <h3>Java / Spring</h3>
-        <ul>
-          <li>엔터프라이즈 백엔드 기본기</li>
-          <li>Hyperledger Fabric 연동</li>
-          <li>Web3j로 이더리움 연결</li>
-        </ul>
-      </div>
-      <div>
-        <div class="when">Short-term · Backend</div>
+        <p>엔터프라이즈 백엔드 기본기, Hyperledger Fabric 연동, Web3j로 이더리움 연결</p>
+      </article>
+      <article class="card interest reveal">
+        <span class="label">Short-term · Backend</span>
         <h3>Node.js · Python</h3>
-        <ul>
-          <li>TypeScript 백엔드 → Solidity 생태계</li>
-          <li>FastAPI로 RAG 시스템 학습</li>
-          <li>pgvector 기반 의미 검색</li>
-        </ul>
-      </div>
-      <div>
-        <div class="when">Long-term goal</div>
+        <p>TypeScript 백엔드 → Solidity 생태계, FastAPI로 RAG 시스템 학습, pgvector 의미 검색</p>
+      </article>
+      <article class="card interest goal reveal">
+        <span class="label">Long-term goal</span>
         <h3>Blockchain Contract Dev</h3>
-        <ul>
-          <li>Ethereum · Solana</li>
-          <li>Solidity 스마트 컨트랙트</li>
-          <li>Hyperledger Fabric</li>
-        </ul>
-      </div>
+        <p>Ethereum · Solana, Solidity 스마트 컨트랙트, Hyperledger Fabric</p>
+      </article>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ============ PROJECTS ============ -->
-<section id="projects">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="num">02 / 대표 프로젝트</div>
-      <div>
-        <h2>직접 쓰고 있는 서비스를 만듭니다</h2>
-        <p>대표 프로젝트 OpicTutor와, 해커톤에서 하루 만에 시작해 정식 서비스로 키우고 있는 전공한시간입니다.</p>
-      </div>
+  <!-- BLOCK #02 · PROJECTS -->
+  <section id="block-02">
+    <div class="block-head">
+      <div class="row"><span class="label">Block #02</span><hr /><span class="status ok">confirmed</span></div>
+      <h2>직접 쓰는 서비스를 만듭니다</h2>
     </div>
 
-    <!-- OpicTutor -->
-    <article class="feature">
-      <div class="top">
-        <div class="intro">
-          <div class="kicker">FEATURED · AI 교육 플랫폼 · 팀 프로젝트</div>
-          <h3>오픽 튜터<br/>OpicTutor</h3>
-          <p>
-            진행자 <b>린(Rin)</b>의 영어 질문을 듣고 음성으로 답하면, 실전과 같은 8문항 모의 인터뷰 뒤에
-            ACTFL 루브릭과 RAG를 근거로 예상 등급(NL–AL)과 맞춤 교정 카드를 돌려주는 OPIc 학습 플랫폼입니다.
-          </p>
-          <div class="links">
-            <a class="btn solid" href="https://github.com/fruit8067/OpicTutor-With-AI#-demo--preview" target="_blank" rel="noopener">데모 영상 ↗</a>
-            <a class="btn" href="https://github.com/fruit8067/OpicTutor-With-AI" target="_blank" rel="noopener">소스 코드 ↗</a>
-            <a class="btn" href="https://github.com/fruit8067/OpicTutor-With-AI/commits/main/?author=kwakyun" target="_blank" rel="noopener">내 커밋 ↗</a>
+    <div class="projects">
+      <!-- OpicTutor -->
+      <article class="card featured reveal">
+        <div class="card-bar"><span class="label">#02-A · Featured · AI 교육 플랫폼 · 팀 프로젝트</span><span class="status ok">confirmed</span></div>
+        <div class="cover"><img src="images/cover_opictutor.png" width="1200" height="750" loading="lazy" alt="진행자 Rin의 질문, 음성 파형, IH 예상 등급 카드를 그린 OpicTutor 일러스트" /></div>
+        <div class="card-body">
+          <h3>OpicTutor</h3>
+          <p>진행자 <b>린(Rin)</b>의 영어 질문에 음성으로 답하면, 실전과 같은 8문항 모의 인터뷰 뒤에 ACTFL 루브릭과 RAG를 근거로 예상 등급(NL–AL)과 맞춤 교정 카드를 돌려주는 OPIc 학습 플랫폼입니다.</p>
+          <div class="stats">
+            <div class="stat"><b>242</b><span class="label">TTS clips</span></div>
+            <div class="stat"><b>9</b><span class="label">rubrics</span></div>
+            <div class="stat"><b class="green">30</b><span class="label">question bank</span></div>
+          </div>
+          <div class="chips"><span class="chip">React 19</span><span class="chip">FastAPI</span><span class="chip">PostgreSQL 16 · pgvector</span><span class="chip">faster-whisper</span><span class="chip">LLM/Embedding API</span></div>
+          <div class="btns">
+            <a class="btn accent sm" href="https://github.com/fruit8067/OpicTutor-With-AI#-demo--preview" data-url="github.com/fruit8067/OpicTutor-With-AI" target="_blank" rel="noopener">데모 영상 ▶</a>
+            <a class="btn sm no-print" href="https://github.com/fruit8067/OpicTutor-With-AI" target="_blank" rel="noopener">소스 코드 ↗</a>
+            <a class="btn sm no-print" href="https://github.com/fruit8067/OpicTutor-With-AI/commits/main/?author=kwakyun" target="_blank" rel="noopener">내 커밋 ↗</a>
+          </div>
+          <div class="card-foot">
+            <span class="hash">role: 기획 · RAG 데이터 · TTS · 프론트엔드 전 화면</span>
+            <a class="hash no-print" href="#opictutor-detail" data-open="opictutor-detail">자세히 ↓</a>
           </div>
         </div>
-        <div class="media">
-          <img src="https://raw.githubusercontent.com/fruit8067/OpicTutor-With-AI/main/images/demo.gif" alt="OpicTutor 시연 화면: 로그인, 마이크 점검, 모의 인터뷰, 결과 리포트" loading="lazy" />
-          <span class="cap">● REC  demo.gif</span>
-        </div>
-      </div>
+      </article>
 
-      <div class="facts">
-        <div class="fact">
-          <h4>문제 정의</h4>
-          <p>
-            OPIc은 말하기 시험이라 채점 기준이 애매하게 느껴지고, 내 답변이 어느 수준인지
-            언제 어디서나 객관적으로 피드백받기 어렵습니다.
-          </p>
-        </div>
-        <div class="fact">
-          <h4>대상 사용자 &amp; 핵심 경험</h4>
-          <p>
-            OPIc·토스 영어 등 말하기 시험 수험생. AI가 답변의 객관적 수준을 진단하고,
-            대화형 피드백으로 답변을 한 단계씩 끌어올려 목표 점수에 닿도록 돕습니다.
-          </p>
-        </div>
-
-        <div class="fact wide">
-          <h4>내 역할 — 기획·RAG 데이터·TTS·프론트엔드 전 화면</h4>
-          <div class="role-grid">
-            <div class="role">
-              <span class="lbl">설계 · 협업 구조</span>
-              <p><b>요구사항 v2와 API 명세</b>를 작성하고, AI 에이전트 병렬 개발을 위해 에이전트별 프롬프트·계약(contracts)·머지 전략·<b>PC 3대별 런북</b>을 설계했습니다. 이후 채점 항목·태그·FACT 서술형 피드백을 담은 v3로 갱신했습니다.</p>
-            </div>
-            <div class="role">
-              <span class="lbl">RAG 코퍼스</span>
-              <p>NL–AL 채점용 <b>루브릭 9종, 업그레이드 패턴 8종, 문제은행 30문항</b>, 그리고 12문항 × 9등급의 <b>파일럿 대조 세트</b>(원문·STT 버전)와 빌드·검증 스크립트를 구축했습니다.</p>
-            </div>
-            <div class="role">
-              <span class="lbl">TTS 파이프라인</span>
-              <p>Colab OmniVoice로 진행자 음성 <b>242개(약 43분)</b>를 생성·반입하고, 텍스트 해시 검증·세션 준비 핸들러·내보내기/가져오기 스크립트, 진행자 캐릭터와 오디오 플레이어를 만들었습니다.</p>
-            </div>
-            <div class="role">
-              <span class="lbl">프론트엔드 M2</span>
-              <p>로그인→설정→준비→시험→채점 중→결과 <b>전체 화면</b>을 구현했습니다. 서버 확인 전에는 넘어가지 않는 문항 상태 머신, 업로드 재전송(1·2·4초), 새로고침 복구, 근거 3단 결과 리포트, 키보드·aria-live 접근성까지 다뤘습니다.</p>
-            </div>
-            <div class="role">
-              <span class="lbl">품질 · 버그</span>
-              <p>빠른 연속 재생 시 이전 재생의 AbortError가 다음 재생을 실패시키던 경쟁 조건, 음성 재등록 시 SameFileError 등을 Playwright 완주 테스트에서 찾아 고쳤습니다. pytest와 빌드 검증을 함께 통과시켰습니다.</p>
-            </div>
-            <div class="role">
-              <span class="lbl">문서 · 데모</span>
-              <p>README에 데모 미리보기(GIF·MP4)와 핵심 흐름 요약을 정리했습니다. 커밋마다 AI 활용 여부를 <b>AI-assisted</b>로 명시해 기여 과정을 투명하게 남겼습니다.</p>
-            </div>
+      <!-- 전공한시간 -->
+      <article class="card reveal">
+        <div class="card-bar"><span class="label">#02-B · Startup · 전공 튜터링</span><span class="status ok">confirmed</span></div>
+        <div class="cover"><img src="images/cover_jeongong.png" width="1200" height="750" loading="lazy" alt="튜터와 학습자 노드가 브론즈·실버·골드 뱃지가 있는 튜터링 증명서로 이어진 전공한시간 일러스트" /></div>
+        <div class="card-body">
+          <h3 style="font-family:var(--sans)">전공한시간</h3>
+          <div><span class="tag">[HUSS] 2026 AI START-UP SPRINT에서 출발</span></div>
+          <p>검증된 대학생 튜터와 학습자를 1:1로 연결하는 전공 튜터링 서비스입니다. 수업 이력을 블록체인 증명서·뱃지로 남겨 취업 경력으로 활용하는 것이 목표입니다. 해커톤에서 하루 만에 MVP를 만들고, 지금은 정식 서비스로 전환하고 있습니다.</p>
+          <div>
+            <h4 class="label" style="margin-bottom:8px">현재 구현 · <span style="color:var(--ink-3)">점선 = 확장 계획</span></h4>
+            <div class="chips"><span class="chip">Next.js 14</span><span class="chip">NestJS</span><span class="chip">PostgreSQL</span><span class="chip">pnpm monorepo</span><span class="chip">OpenAPI 계약 검사</span><span class="chip plan">FastAPI</span><span class="chip plan">pgvector</span><span class="chip plan">Supabase</span></div>
+          </div>
+          <div class="btns">
+            <a class="btn sm" href="https://github.com/kwakyun/campus-major-tutoring" data-url="github.com/kwakyun/campus-major-tutoring" target="_blank" rel="noopener">소스 코드 ↗</a>
+          </div>
+          <div class="card-foot">
+            <span class="hash">role: Agent AI 활용 개발 · 구조 재정비</span>
+            <a class="hash no-print" href="#jeongong-detail" data-open="jeongong-detail">목표 기능 ↓</a>
           </div>
         </div>
+      </article>
+    </div>
 
-        <div class="fact wide">
+    <!-- OpicTutor detail -->
+    <details class="detail reveal" id="opictutor-detail">
+      <summary><span class="t"><span>#02-A</span>OpicTutor 상세 — 문제 정의 · 내 역할 · 기술 스택 · 결과</span><span class="plus" aria-hidden="true">+</span></summary>
+      <div class="detail-body">
+        <div class="demo">
+          <img src="https://raw.githubusercontent.com/fruit8067/OpicTutor-With-AI/main/images/demo.gif" loading="lazy" alt="OpicTutor 시연 화면: 로그인, 마이크 점검, 모의 인터뷰, 결과 리포트" />
+          <div class="two" style="grid-template-columns:1fr">
+            <div><h4>문제 정의</h4><p>OPIc은 말하기 시험이라 채점 기준이 애매하게 느껴지고, 내 답변이 어느 수준인지 언제 어디서나 객관적으로 피드백받기 어렵습니다.</p></div>
+            <div><h4>대상 사용자 &amp; 핵심 경험</h4><p>OPIc·토스 영어 등 말하기 시험 수험생. AI가 답변의 객관적 수준을 진단하고, 대화형 피드백으로 답변을 한 단계씩 끌어올려 목표 점수에 닿도록 돕습니다.</p></div>
+          </div>
+        </div>
+        <div>
+          <h4>내 역할 — 기획 · RAG 데이터 · TTS · 프론트엔드 전 화면</h4>
+          <div class="roles">
+            <div class="role"><span class="label">01 · 설계 · 협업 구조</span><p><b>요구사항 v2와 API 명세</b>를 작성하고, AI 에이전트 병렬 개발을 위해 에이전트별 프롬프트·계약(contracts)·머지 전략·<b>PC 3대별 런북</b>을 설계했습니다. 이후 채점 항목·태그·FACT 서술형 피드백을 담은 v3로 갱신했습니다.</p></div>
+            <div class="role"><span class="label">02 · RAG 코퍼스</span><p>NL–AL 채점용 <b>루브릭 9종, 업그레이드 패턴 8종, 문제은행 30문항</b>, 그리고 12문항 × 9등급의 <b>파일럿 대조 세트</b>(원문·STT 버전)와 빌드·검증 스크립트를 구축했습니다.</p></div>
+            <div class="role"><span class="label">03 · TTS 파이프라인</span><p>Colab OmniVoice로 진행자 음성 <b>242개(약 43분)</b>를 생성·반입하고, 텍스트 해시 검증·세션 준비 핸들러·내보내기/가져오기 스크립트, 진행자 캐릭터와 오디오 플레이어를 만들었습니다.</p></div>
+            <div class="role"><span class="label">04 · 프론트엔드 M2</span><p>로그인→설정→준비→시험→채점 중→결과 <b>전체 화면</b>을 구현했습니다. 서버 확인 전에는 넘어가지 않는 문항 상태 머신, 업로드 재전송(1·2·4초), 새로고침 복구, 근거 3단 결과 리포트, 키보드·aria-live 접근성까지 다뤘습니다.</p></div>
+            <div class="role"><span class="label">05 · 품질 · 버그</span><p>빠른 연속 재생 시 이전 재생의 AbortError가 다음 재생을 실패시키던 경쟁 조건, 음성 재등록 시 SameFileError 등을 Playwright 완주 테스트에서 찾아 고쳤습니다. pytest와 빌드 검증을 함께 통과시켰습니다.</p></div>
+            <div class="role"><span class="label">06 · 문서 · 데모</span><p>README에 데모 미리보기(GIF·MP4)와 핵심 흐름 요약을 정리했습니다. 커밋마다 AI 활용 여부를 <b>AI-assisted</b>로 명시해 기여 과정을 투명하게 남겼습니다.</p></div>
+          </div>
+        </div>
+        <div>
           <h4>기술 스택</h4>
           <table class="stack">
             <tr><th>Frontend</th><td class="t">React 19 · TypeScript · React Router v7 · Vite 8 · Tailwind CSS</td><td class="r">SPA 라우팅, MediaRecorder 녹음, 2초 폴링 상태 동기화</td></tr>
@@ -341,114 +393,97 @@
             <tr><th>Quality</th><td class="t">oxlint · tsc -b · pytest / TestClient</td><td class="r">정적 분석 0 warnings, 계약 검증, 인증·격리 통합 테스트</td></tr>
           </table>
         </div>
-
-        <div class="fact wide" style="border-bottom:0">
+        <div>
           <h4>결과</h4>
-          <div class="result-box">
-            <div class="ok"><b>✓ 동작 중</b>서비스에 만족하며 실제로 사용하고 있습니다. 지금은 로컬 환경에서 운영합니다.</div>
-            <div class="issue"><b>! 해결할 문제</b>ngrok 무료 플랜으로 외부 공개를 시도했지만, 2분가량 긴 음성을 연속으로 보내면 처리량 한도에 걸려 병목이 생기고 사용자가 다시 녹음해야 하는 문제가 있었습니다.</div>
-            <div class="next"><b>→ 다음 단계</b>자체 도메인을 붙여 누구나 쉽게 쓸 수 있도록 배포하는 것이 목표입니다. 공학작문과발표 수업에서 알게 된 GitHub 학생 플랜과 GitHub Actions를 활용한 배포를 시도할 계획입니다.</div>
+          <div class="outcome">
+            <div class="ok"><b>✓ 동작 중</b><span>서비스에 만족하며 실제로 사용하고 있습니다. 지금은 로컬 환경에서 운영합니다.</span></div>
+            <div class="issue"><b>! 해결할 문제</b><span>ngrok 무료 플랜으로 외부 공개를 시도했지만, 2분가량 긴 음성을 연속으로 보내면 처리량 한도에 걸려 병목이 생기고 사용자가 다시 녹음해야 하는 문제가 있었습니다.</span></div>
+            <div class="next"><b>→ 다음 단계</b><span>자체 도메인을 붙여 누구나 쉽게 쓸 수 있도록 배포하는 것이 목표입니다. 공학작문과발표 수업에서 알게 된 GitHub 학생 플랜과 GitHub Actions를 활용한 배포를 시도할 계획입니다.</span></div>
           </div>
         </div>
       </div>
-    </article>
+    </details>
 
-    <!-- 전공한시간 -->
-    <article class="second">
-      <div>
-        <div class="kicker">STARTUP · 전공 튜터링 플랫폼 · 해커톤에서 출발</div>
-        <h3>전공한시간</h3>
-        <span class="badge">[HUSS] 2026 AI START-UP SPRINT — 하루 만에 초기 기업 만들기</span>
-        <p>
-          검증된 대학생 튜터와 학습자를 1:1로 연결하는 전공 튜터링 서비스입니다.
-          수업 이력을 블록체인 증명서·뱃지로 남겨 취업 경력으로 활용할 수 있게 하는 것을 목표로 합니다.
-          해커톤에서 하루 만에 수업 탐색, 추천 이유 제시, 협의·예약, 교육자·운영자 화면을 갖춘 MVP를 만들었습니다.
-        </p>
-        <p style="margin-top:12px"><b style="color:var(--ink)">역할</b> — Agent AI를 활용해 서비스를 개발했고, MVP 이후 pnpm 모노레포와 OpenAPI 계약 우선 구조로 코드를 재정비했습니다.</p>
-        <p style="margin-top:12px"><b style="color:var(--ink)">현재 상태</b> — MVP를 마치고 정식 서비스로 전환하는 중입니다. 결제·인증·저장소 일부는 아직 로컬 개발용 구현입니다.</p>
-        <div class="links">
-          <a class="btn" href="https://github.com/kwakyun/campus-major-tutoring" target="_blank" rel="noopener">소스 코드 ↗</a>
+    <!-- 전공한시간 detail -->
+    <details class="detail reveal" id="jeongong-detail">
+      <summary><span class="t"><span>#02-B</span>전공한시간 상세 — 현재 상태 · 목표 기능</span><span class="plus" aria-hidden="true">+</span></summary>
+      <div class="detail-body">
+        <div class="two">
+          <div><h4>역할</h4><p>Agent AI를 활용해 수업 탐색, 추천 이유 제시, 협의·예약, 교육자·운영자 화면을 개발했고, MVP 이후 pnpm 모노레포와 OpenAPI 계약 우선 구조로 코드를 재정비했습니다.</p></div>
+          <div><h4>현재 상태</h4><p>MVP를 마치고 정식 서비스로 전환하는 중입니다. 결제·인증·저장소 일부는 아직 로컬 개발용 구현입니다.</p></div>
+        </div>
+        <div>
+          <h4>목표 기능</h4>
+          <ol class="goals">
+            <li><span><b>블록체인 결제</b> — 수업료를 에스크로로 보관하고 정산합니다.</span></li>
+            <li><span><b>영지식 증명 신원 확인</b> — 개인정보를 드러내지 않고 "○○대 ○○학과 재학"만 증명합니다.</span></li>
+            <li><span><b>AI 인증 시험</b> — 커리큘럼 기반 시험을 AI가 등록하고, 튜터·학습자 모두 당일 퀴즈 형식으로 응시합니다.</span></li>
+            <li><span><b>증명서·뱃지</b> — 블록체인 기반 과외 증명서를 발급하고, 후기·시험 결과에 따라 브론즈·실버·골드 뱃지 토큰을 부여합니다.</span></li>
+            <li><span><b>수요 분석(RAG, 유료)</b> — 학습자 요청을 분석해 튜터에게 수요와 요청 항목, 소비 트렌드를 제공합니다.</span></li>
+            <li><span><b>커리큘럼 자동 생성(유료)</b> — AI가 커리큘럼을 생성합니다.</span></li>
+          </ol>
         </div>
       </div>
-      <div>
-        <h4 class="mono" style="font-size:12px;font-weight:500;color:var(--ink-3);letter-spacing:.08em">현재 구현</h4>
-        <div class="chips">
-          <span class="chip">Next.js 14 · React · TS</span>
-          <span class="chip">NestJS</span>
-          <span class="chip">PostgreSQL</span>
-          <span class="chip">pnpm 모노레포</span>
-          <span class="chip">OpenAPI 계약 검사</span>
-          <span class="chip">블랙박스·e2e 테스트</span>
-        </div>
-        <h4 class="mono" style="font-size:12px;font-weight:500;color:var(--ink-3);letter-spacing:.08em">AI 확장 계획</h4>
-        <div class="chips">
-          <span class="chip">FastAPI · Pydantic</span>
-          <span class="chip">pgvector</span>
-          <span class="chip">Supabase</span>
-          <span class="chip">웹·API·AI·worker 개별 배포</span>
-        </div>
-        <h4 class="mono" style="font-size:12px;font-weight:500;color:var(--ink-3);letter-spacing:.08em;margin-bottom:12px">목표 기능</h4>
-        <ol class="ideas">
-          <li><div><b>블록체인 결제</b> <span>— 수업료를 에스크로로 보관하고 정산합니다.</span></div></li>
-          <li><div><b>영지식 증명 신원 확인</b> <span>— 개인정보를 드러내지 않고 "○○대 ○○학과 재학"만 증명합니다.</span></div></li>
-          <li><div><b>AI 인증 시험</b> <span>— 커리큘럼 기반 시험을 AI가 등록하고, 튜터·학습자 모두 당일 퀴즈 형식으로 응시합니다.</span></div></li>
-          <li><div><b>증명서·뱃지</b> <span>— 블록체인 기반 과외 증명서를 발급하고, 후기·시험 결과에 따라 브론즈·실버·골드 뱃지 토큰을 부여합니다.</span></div></li>
-          <li><div><b>수요 분석(RAG, 유료)</b> <span>— 학습자 요청을 분석해 튜터에게 수요와 요청 항목, 소비 트렌드를 제공합니다.</span></div></li>
-          <li><div><b>커리큘럼 자동 생성(유료)</b> <span>— AI가 커리큘럼을 생성합니다.</span></div></li>
-        </ol>
-      </div>
-    </article>
-  </div>
-</section>
+    </details>
+  </section>
 
-<!-- ============ NEXT ============ -->
-<section id="next">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="num">03 / 다음 계획</div>
-      <div>
-        <h2>준비 중인 프로젝트</h2>
-        <p>관심 분야인 블록체인·엣지 컴퓨팅과 AI 모델을 직접 다뤄 보려는 다음 단계입니다.</p>
-      </div>
+  <!-- BLOCK #03 · PENDING -->
+  <section id="block-03">
+    <div class="block-head">
+      <div class="row pending"><span class="label">Block #03</span><hr /><span class="status pending">pending</span></div>
+      <h2>준비 중인 트랜잭션</h2>
     </div>
-    <div class="next-grid">
-      <div class="card dash">
-        <div class="kicker">TODO · Blockchain × Edge Computing</div>
+    <article class="card pending wide reveal">
+      <div class="cover"><img src="images/cover_zk_edge.png" width="1200" height="750" loading="lazy" alt="육각형 엣지 노드 사이로 이동 중인 사용자의 ZK 증명 작업이 옮겨 가는 일러스트" /></div>
+      <div class="card-body">
+        <span class="label todo">TODO · Blockchain × Edge Computing</span>
         <h3>이동 중인 사용자의 ZK proving 작업을 엣지로 offloading하고 migration하기</h3>
         <p>무거운 영지식 증명 생성을 단말 대신 가까운 엣지 서버에 맡기고, 사용자가 이동하면 작업을 다음 엣지로 옮기는 구조를 연구합니다.</p>
+        <div class="card-foot"><span class="hash">tx · pending</span><span class="status pending">pending</span></div>
       </div>
-      <div class="card dash">
-        <div class="kicker">TODO · AI Model</div>
-        <h3>AI 안경(스마트 글래스) 식별 모델 — ai-glasses-detection</h3>
-        <p>AI 안경(스마트 안경)을 식별하는 모델을 직접 구축하는 프로젝트입니다. 현재 계획을 세우는 단계입니다.</p>
-        <div class="links"><a class="btn" href="https://github.com/kwakyun/ai-glasses-detection/blob/main/docs/ai-glasses-detection_project_plan.md" target="_blank" rel="noopener">프로젝트 계획서 ↗</a></div>
-      </div>
-    </div>
-  </div>
-</section>
+    </article>
+  </section>
 
-<!-- ============ RESUME ============ -->
-<section id="resume" style="border-bottom:0">
-  <div class="wrap">
-    <div class="resume">
-      <div>
-        <h2>이력서를 한 장으로 받아 보세요</h2>
-        <p>관심 분야, 프로젝트, 기술 스택을 정리한 PDF입니다.</p>
-      </div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn solid" href="resume.pdf" download>resume.pdf ↓</a>
-        <a class="btn" href="https://github.com/kwakyun" target="_blank" rel="noopener">GitHub ↗</a>
-      </div>
+  <!-- BLOCK #04 · RESUME -->
+  <section id="block-04" class="resume reveal no-print">
+    <div>
+      <span class="label">Block #04 · Resume</span>
+      <h2>이력서를 한 장으로 받아 보세요</h2>
+      <p>관심 분야, 프로젝트, 기술 스택을 정리한 PDF입니다.</p>
     </div>
-  </div>
-</section>
+    <div class="btns no-print">
+      <a class="btn primary" href="resume.pdf" download>resume.pdf ↓</a>
+      <a class="btn" href="https://github.com/kwakyun" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </section>
+</main>
 
 <footer>
   <div class="wrap">
     <span>© 2026 디브리 (곽윤직) · kwakyun.github.io</span>
-    <span>Built with AI assistance (Claude) · 공학작문과 발표 과제 #6</span>
+    <span>Built with AI assistance (Claude · Google Stitch)</span>
   </div>
 </footer>
 
+<script>
+  // Progressive enhancement: reveal-on-scroll, one-time status pulse, details open for links & print.
+  document.documentElement.classList.add('js');
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in', 'seen');
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.12 }) : null;
+  document.querySelectorAll('.reveal, .status.ok').forEach((el) => io ? io.observe(el) : el.classList.add('in'));
+  document.querySelectorAll('[data-open]').forEach((a) => a.addEventListener('click', () => {
+    const d = document.getElementById(a.dataset.open); if (d) d.open = true;
+  }));
+  if (location.hash) { const d = document.querySelector(location.hash); if (d && d.tagName === 'DETAILS') d.open = true; }
+  const details = [...document.querySelectorAll('details')];
+  let wasOpen = [];
+  window.addEventListener('beforeprint', () => { wasOpen = details.map((d) => d.open); details.forEach((d) => (d.open = true)); });
+  window.addEventListener('afterprint', () => details.forEach((d, i) => (d.open = wasOpen[i])));
+</script>
 </body>
 </html>
